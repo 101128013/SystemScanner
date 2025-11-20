@@ -30,3 +30,7 @@ lerna-debug.log*
 SystemScanReport.txt
 SystemScanState.json
 CleanupPlan.ps1
+
+# Electron builds
+dist_electron/
+dist_electron_*/
