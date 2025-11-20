@@ -1,0 +1,103 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+:root {
+  --primary-color: #7c3aed; /* Violet-600 */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-family: var(--font-body);
+  --border-radius: 1.5rem; /* More rounded */
+  --app-scale: 1;
+  --window-stroke: 1px solid rgba(255, 255, 255, 0.08);
+  --card-padding: 1.5rem;
+}
+
+@layer base {
+  * {
+    border-color: rgb(255 255 255 / 0.08);
+  }
+  html {
+    font-size: calc(16px * var(--app-scale));
+  }
+  body {
+    @apply bg-dark-950 text-dark-50 overflow-hidden;
+    font-family: var(--font-body);
+    border: var(--window-stroke);
+    border-radius: var(--border-radius);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .glass-effect {
+    @apply bg-dark-900/60 backdrop-blur-xl border border-white/5 shadow-xl;
+    border-radius: var(--border-radius);
+  }
+  
+  .glass-effect-strong {
+    @apply bg-dark-800/80 backdrop-blur-2xl border border-white/10 shadow-2xl;
+    border-radius: var(--border-radius);
+  }
+  
+  .gradient-primary {
+    background: linear-gradient(135deg, var(--primary-color), #4f46e5);
+  }
+  
+  .gradient-danger {
+    @apply bg-gradient-to-br from-red-500 to-red-700;
+  }
+  
+  .gradient-success {
+    @apply bg-gradient-to-br from-green-500 to-green-700;
+  }
+  
+  .gradient-warning {
+    @apply bg-gradient-to-br from-yellow-500 to-yellow-700;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px currentColor;
+  }
+  
+  .scan-pulse {
+    animation: scanPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes scanPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-600 rounded-full hover:bg-dark-500;
+}
+
+/* Custom drag region for borderless window */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
